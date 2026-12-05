@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#eef5fb;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 body{display:flex;justify-content:center;padding:14px}
 main{width:min(1100px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.brand{font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.build{font-size:11px;color:#9baec3;border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.archive-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #48647a;border-radius:9px;background:#142437;color:#bdeefa;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.04em;white-space:nowrap}.archive-link:hover,.archive-link:focus-visible{background:#203b52;border-color:var(--cyan);color:#fff}.brand{font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.build{font-size:11px;color:#9baec3;border:1px solid var(--line);padding:5px 9px;border-radius:99px}
 h1{font-size:clamp(25px,5vw,42px);line-height:1.05;margin:4px 0 7px}.intro{color:#a9b8c9;margin:0 0 14px;max-width:720px}
 .game-shell{border:1px solid var(--line);background:#0b121d;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008}
 .hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 13px;background:#101b29;border-bottom:1px solid var(--line);font-size:13px}.hud strong{color:var(--cyan)}#status{color:var(--gold)}
@@ -28,7 +28,7 @@ h1{font-size:clamp(25px,5vw,42px);line-height:1.05;margin:4px 0 7px}.intro{color
 </head>
 <body>
 <main>
-<header><div class="brand">UNITED GALAXY FEDERATION · FIELD SIMULATOR</div><div class="build">PROTOTYPE 0.1 · BROWSER BUILD</div></header>
+<header><a class="archive-link" href="../../" aria-label="Back to The Galaxy Archives">← THE GALAXY ARCHIVES</a><div class="brand">UNITED GALAXY FEDERATION · FIELD SIMULATOR</div><div class="build">PROTOTYPE 0.1 · BROWSER BUILD</div></header>
 <h1>Project Galaxy Hopper</h1>
 <p class="intro">Avaskan Research Outpost — communications have gone dark. Search the facility, recover the three mission data cores, and reach the emergency shuttle. Something is moving in the dark.</p>
 <div class="game-shell">
