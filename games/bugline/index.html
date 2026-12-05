@@ -35,9 +35,32 @@ if(spawned>=need&&bugs.length===0){wave++;spawned=0;need=10+wave*3;health=Math.m
 updateHud()}
 function updateHud(){$("wave").textContent="WAVE "+wave;$("score").textContent="BUGS "+kills;$("integrity").textContent="BARRIER "+health+"%"}
 function finish(won){active=false;fireHeld=false;$("battle").classList.add("hidden");$("end").classList.remove("hidden");$("result").textContent=won?"DEFENSE COMPLETE":"LINE OVERRUN";$("report").textContent="You held through wave "+wave+" and eliminated "+kills+" bugs. "+(won?"The perimeter is secure.":"The bugs broke through the defensive line.") ;}
-function draw(){ctx.clearRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1a3440");g.addColorStop(1,"#101b23");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-ctx.fillStyle="#263c38";for(let i=0;i<8;i++){ctx.fillRect(250+i*105,0,2,H)}ctx.fillStyle="#647c72";ctx.fillRect(0,485,W,55);ctx.fillStyle="#b4c3b8";ctx.fillRect(0,477,185,8);
-ctx.save();ctx.translate(155,270);ctx.fillStyle="#8197a1";ctx.fillRect(-42,8,84,40);ctx.fillStyle="#506a79";ctx.fillRect(-30,-10,60,28);ctx.rotate(angles[aim]);ctx.fillStyle="#b4c8d0";ctx.fillRect(-4,-8,100,16);ctx.fillStyle="#5a7180";ctx.fillRect(70,-5,24,10);ctx.restore();ctx.fillStyle="#75e5f5";ctx.font="bold 14px system-ui";ctx.fillText("MARINE TURRET",70,345);
+function draw(){ctx.clearRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#294553");g.addColorStop(1,"#101b23");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+// UGF forward operating base behind the firing position
+ctx.fillStyle="#263c38";for(let i=0;i<8;i++){ctx.fillRect(250+i*105,0,2,H)}
+ctx.fillStyle="#263746";ctx.fillRect(0,65,300,190);ctx.fillStyle="#405767";ctx.fillRect(12,88,275,150);ctx.fillStyle="#263746";ctx.fillRect(0,45,310,28);
+ctx.fillStyle="#172a3a";ctx.fillRect(18,112,110,126);ctx.fillRect(145,100,135,138);
+ctx.fillStyle="#718995";ctx.fillRect(25,122,96,7);ctx.fillRect(155,112,115,7);
+ctx.fillStyle="#0a1723";ctx.fillRect(42,153,62,85);ctx.fillRect(178,142,72,96);
+ctx.fillStyle="#75e5f5";ctx.fillRect(48,160,50,3);ctx.fillRect(184,149,60,3);
+ctx.fillStyle="#9fb4bd";ctx.fillRect(20,77,270,5);ctx.fillStyle="#d4b86f";ctx.fillRect(25,80,4,24);ctx.fillRect(279,80,4,24);
+ctx.fillStyle="#75e5f5";ctx.font="bold 13px system-ui";ctx.fillText("UGF FORWARD BASE",28,60);
+ctx.fillStyle="#c5d4d8";ctx.fillRect(305,205,26,38);ctx.fillStyle="#75e5f5";ctx.fillRect(313,211,10,8);ctx.fillStyle="#263746";ctx.fillRect(292,242,52,13);
+ctx.fillStyle="#647c72";ctx.fillRect(0,485,W,55);ctx.fillStyle="#b4c3b8";ctx.fillRect(0,477,185,8);
+// Sandbags and turret emplacement
+ctx.fillStyle="#69796f";for(let i=0;i<5;i++){ctx.beginPath();ctx.roundRect(65+i*35,315,38,19,7);ctx.fill();ctx.strokeStyle="#9ba895";ctx.stroke()}
+ctx.fillStyle="#8197a1";ctx.fillRect(105,285,100,44);ctx.fillStyle="#506a79";ctx.fillRect(119,258,72,42);
+// Marine gunner in helmet and armored uniform
+ctx.fillStyle="#263d38";ctx.beginPath();ctx.roundRect(82,246,57,74,13);ctx.fill();
+ctx.fillStyle="#9aaf78";ctx.beginPath();ctx.arc(112,224,22,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#50634c";ctx.beginPath();ctx.arc(112,218,24,Math.PI,Math.PI*2);ctx.lineTo(136,222);ctx.lineTo(88,222);ctx.fill();
+ctx.fillStyle="#d8dfbf";ctx.fillRect(124,224,10,5);
+ctx.fillStyle="#344b43";ctx.fillRect(90,250,44,12);ctx.fillStyle="#d2b66e";ctx.fillRect(105,258,13,13);
+ctx.strokeStyle="#9aaf78";ctx.lineWidth=12;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(91,265);ctx.lineTo(135,260);ctx.lineTo(150,270);ctx.stroke();ctx.beginPath();ctx.moveTo(128,266);ctx.lineTo(151,278);ctx.stroke();
+ctx.fillStyle="#263d38";ctx.beginPath();ctx.roundRect(91,302,21,29,6);ctx.fill();ctx.beginPath();ctx.roundRect(119,302,21,29,6);ctx.fill();
+// Turret barrel pivots to selected firing lane
+ctx.save();ctx.translate(155,270);ctx.rotate(angles[aim]);ctx.fillStyle="#b4c8d0";ctx.fillRect(-4,-8,100,16);ctx.fillStyle="#5a7180";ctx.fillRect(70,-5,24,10);ctx.restore();
+ctx.fillStyle="#75e5f5";ctx.font="bold 14px system-ui";ctx.fillText("MARINE GUNNER · UGF BASE",25,365);
 for(let b of bugs){ctx.save();ctx.translate(b.x,b.y);ctx.fillStyle="#a8c75a";ctx.strokeStyle="#405a32";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,0,b.size*1.15,b.size*.72,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#e8edb0";ctx.beginPath();ctx.arc(b.size*.7,-b.size*.2,4,0,Math.PI*2);ctx.arc(b.size*.7,b.size*.2,4,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#8ca34a";for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(-b.size*.3,i*8);ctx.lineTo(-b.size, i*18+10);ctx.stroke()}ctx.restore()}
 for(let s of bullets){ctx.strokeStyle="#ffe59b";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*.025,s.y-s.vy*.025);ctx.stroke()}
 for(let p of sparks){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle="#f3ca78";ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;
