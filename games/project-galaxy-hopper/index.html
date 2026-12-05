@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070b12">
+<title>Project Galaxy Hopper — Prototype 0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:#101b29;--line:#314256;--cyan:#8be4f4;--gold:#f3c879;--red:#e77777}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#eef5fb;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+body{display:flex;justify-content:center;padding:14px}
+main{width:min(1100px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:900}.build{font-size:11px;color:#9baec3;border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+h1{font-size:clamp(25px,5vw,42px);line-height:1.05;margin:4px 0 7px}.intro{color:#a9b8c9;margin:0 0 14px;max-width:720px}
+.game-shell{border:1px solid var(--line);background:#0b121d;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 13px;background:#101b29;border-bottom:1px solid var(--line);font-size:13px}.hud strong{color:var(--cyan)}#status{color:var(--gold)}
+.stage{position:relative;background:#05080e;line-height:0}canvas{display:block;width:100%;height:auto;touch-action:none;image-rendering:pixelated}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#02050bd9;text-align:center;line-height:1.5}
+.dialog{max-width:490px;background:#101b29;border:1px solid #3b5269;border-radius:15px;padding:24px;box-shadow:0 12px 50px #000b}.dialog h2{margin:0 0 8px;font-size:26px}.dialog p{color:#b6c4d3}.dialog button,.action{border:1px solid #9be8f3;background:#8be4f4;color:#07121a;font-weight:900;padding:11px 18px;border-radius:9px;font-size:14px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px;background:#0d1724;border-top:1px solid var(--line)}
+.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:42px 42px 42px;gap:4px;touch-action:none}
+.pad button,.actions button{background:#1a2a3d;color:#edf6ff;border:1px solid #40556c;border-radius:10px;font-size:18px;font-weight:800;touch-action:none;user-select:none}
+.pad button:active,.actions button:active{background:#36536b}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.actions{display:flex;gap:8px}.actions button{min-width:74px;padding:10px 12px;font-size:12px}.actions .sprint{border-color:#a27d43;color:#f5d49b}
+.help{padding:12px 14px;color:#9eafc2;font-size:12px}.help b{color:#d9e8f5}
+@media(min-width:760px){.controls{justify-content:center}.pad{display:none}.actions{display:none}.help:after{content:"  •  Keyboard: WASD / arrows to move, Shift to sprint."}}
+@media(max-width:500px){body{padding:8px}.hud{font-size:11px}.controls{padding:8px}.pad{grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px 38px}.actions button{min-width:62px;padding:8px 6px}.dialog{padding:17px}.dialog h2{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">UNITED GALAXY FEDERATION · FIELD SIMULATOR</div><div class="build">PROTOTYPE 0.1 · BROWSER BUILD</div></header>
+<h1>Project Galaxy Hopper</h1>
+<p class="intro">Avaskan Research Outpost — communications have gone dark. Search the facility, recover the three mission data cores, and reach the emergency shuttle. Something is moving in the dark.</p>
+<div class="game-shell">
+  <div class="hud"><span>OBJECTIVE: <strong id="objective">Recover 3 data cores</strong></span><span>DATA: <strong id="count">0 / 3</strong></span><span id="status">SIGNAL LOST</span></div>
+  <div class="stage">
+    <canvas id="game" width="960" height="600" aria-label="Top-down survival horror game"></canvas>
+    <div class="overlay" id="overlay"><div class="dialog"><div class="brand">AVASKAN · INCIDENT SITE 01</div><h2 id="overlayTitle">SIGNAL LOST</h2><p id="overlayText">You are alone inside the outpost. Recover all three data cores and reach the marked emergency exit. Keep moving. Don't let the thing catch you.</p><p><b>Controls:</b> WASD or arrow keys. Hold Shift to sprint. On iPad, use the on-screen controls.</p><button id="start">BEGIN SEARCH</button></div></div>
+  </div>
+  <div class="controls">
+    <div class="pad" aria-label="Movement controls">
+      <button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button>
+    </div>
+    <div class="actions"><button class="sprint" id="sprint">SPRINT</button><button id="interact">INTERACT</button></div>
+  </div>
+  <div class="help"><b>Mission note:</b> This is an early gameplay prototype. Desktop: WASD / arrows + Shift. iPad: directional pad + Sprint. Collect the glowing data cores, then reach the green exit.</div>
+</div>
+</main>
+<script>
+(() => {
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const W=960,H=600,T=40,COLS=24,ROWS=15;
+const overlay=document.getElementById('overlay'),startBtn=document.getElementById('start');
+const countEl=document.getElementById('count'),statusEl=document.getElementById('status'),objectiveEl=document.getElementById('objective');
+const keys={},touch={up:false,down:false,left:false,right:false,sprint:false};
+let running=false,won=false,lost=false,last=0,elapsed=0,cores=0,flash=0;
+const map=Array.from({length:ROWS},(_,y)=>Array.from({length:COLS},(_,x)=>(x===0||y===0||x===COLS-1||y===ROWS-1)?1:0));
+const walls=[[4,1,1,4],[8,0,1,4],[12,2,1,4],[16,0,1,4],[20,2,1,4],[3,7,5,1],[10,7,4,1],[17,7,4,1],[5,10,1,3],[9,10,1,3],[14,10,1,3],[19,10,1,3],[2,4,2,1],[6,5,1,2],[11,4,2,1],[15,5,1,2],[18,4,2,1]];
+for(const [x,y,w,h] of walls)for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(map[yy]&&map[yy][xx]!==undefined)map[yy][xx]=1;
+const player={x:2.5*T,y:2.5*T,r:11,speed:150,angle:0};
+const coresList=[{x:6.5*T,y:3.5*T,got:false},{x:13.5*T,y:5.5*T,got:false},{x:21.5*T,y:12.5*T,got:false}];
+const exit={x:22.2*T,y:7.5*T};
+const enemy={x:18.5*T,y:12.5*T,r:15,speed:75,alert:false,phase:0};
+function reset(){player.x=2.5*T;player.y=2.5*T;cores=0;coresList.forEach(c=>c.got=false);enemy.x=18.5*T;enemy.y=12.5*T;enemy.alert=false;elapsed=0;won=false;lost=false;flash=0;countEl.textContent='0 / 3';objectiveEl.textContent='Recover 3 data cores';statusEl.textContent='SIGNAL LOST';}
+function solid(x,y){const gx=Math.floor(x/T),gy=Math.floor(y/T);return !map[gy]||map[gy][gx]===undefined||map[gy][gx]===1}
+function moveEntity(e,dx,dy){const nx=e.x+dx,ny=e.y+dy;if(!solid(nx-e.r, e.y)&&!solid(nx+e.r,e.y)&&!solid(nx,e.y-e.r)&&!solid(nx,e.y+e.r))e.x=nx;if(!solid(e.x,ny-e.r)&&!solid(e.x,ny+e.r)&&!solid(e.x-e.r,ny)&&!solid(e.x+e.r,ny))e.y=ny;}
+function start(){reset();running=true;overlay.style.display='none';last=performance.now();requestAnimationFrame(loop);}
+startBtn.addEventListener('click',start);
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='Shift')touch.sprint=true;});
+window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key==='Shift')touch.sprint=false;});
+document.querySelectorAll('[data-dir]').forEach(btn=>{const d=btn.dataset.dir;const on=e=>{e.preventDefault();touch[d]=true;};const off=e=>{e.preventDefault();touch[d]=false;};btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointerleave',off);btn.addEventListener('pointercancel',off);});
+const sprintBtn=document.getElementById('sprint');sprintBtn.addEventListener('pointerdown',e=>{e.preventDefault();touch.sprint=true;});['pointerup','pointerleave','pointercancel'].forEach(n=>sprintBtn.addEventListener(n,e=>{e.preventDefault();touch.sprint=false;}));
+document.getElementById('interact').addEventListener('click',()=>{flash=.2;});
+function update(dt){
+let dx=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);
+let dy=(keys.s||keys.arrowdown||touch.down?1:0)-(keys.w||keys.arrowup||touch.up?1:0);
+const mag=Math.hypot(dx,dy)||1;dx/=mag;dy/=mag;
+const sprint=keys.shift||touch.sprint;const speed=player.speed*(sprint?1.55:1);
+if(dx||dy){player.angle=Math.atan2(dy,dx);moveEntity(player,dx*speed*dt,dy*speed*dt);}
+elapsed+=dt;
+for(const c of coresList){if(!c.got&&Math.hypot(player.x-c.x,player.y-c.y)<26){c.got=true;cores++;countEl.textContent=cores+' / 3';statusEl.textContent='DATA CORE RECOVERED';flash=.35;if(cores===3)objectiveEl.textContent='Reach the emergency exit';}}
+const dist=Math.hypot(player.x-enemy.x,player.y-enemy.y);
+enemy.alert=dist<250;
+if(enemy.alert){const ex=(player.x-enemy.x)/(dist||1),ey=(player.y-enemy.y)/(dist||1);moveEntity(enemy,ex*enemy.speed*dt,ey*enemy.speed*dt);statusEl.textContent='MOTION DETECTED';}
+else{enemy.phase+=dt;moveEntity(enemy,Math.cos(enemy.phase*.55)*22*dt,Math.sin(enemy.phase*.7)*22*dt);}
+if(dist<player.r+enemy.r+3){running=false;lost=true;showEnd('MISSION FAILED','The signal cuts out. The outpost has claimed another visitor. Try again, and keep your distance.','RETRY');}
+if(cores===3&&Math.hypot(player.x-exit.x,player.y-exit.y)<34){running=false;won=true;showEnd('EXTRACTION COMPLETE','You recovered the mission data and reached the emergency shuttle. This is the end of Prototype 0.1.','PLAY AGAIN');}
+if(flash>0)flash=Math.max(0,flash-dt);
+}
+function showEnd(title,txt,button){overlay.style.display='flex';document.getElementById('overlayTitle').textContent=title;document.getElementById('overlayText').textContent=txt;startBtn.textContent=button;}
+function draw(){
+ctx.fillStyle='#080e16';ctx.fillRect(0,0,W,H);
+for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const px=x*T,py=y*T;if(map[y][x]){ctx.fillStyle='#263544';ctx.fillRect(px,py,T,T);ctx.strokeStyle='#3b4d5c';ctx.strokeRect(px+2,py+2,T-4,T-4);ctx.fillStyle='#172431';ctx.fillRect(px+5,py+5,T-10,T-10);}else{ctx.fillStyle=((x+y)%2)?'#111c27':'#0e1822';ctx.fillRect(px,py,T,T);ctx.strokeStyle='#182634';ctx.strokeRect(px,py,T,T);}}
+ctx.fillStyle='#1c654e';ctx.fillRect(exit.x-16,exit.y-16,32,32);ctx.strokeStyle='#78e2ae';ctx.lineWidth=3;ctx.strokeRect(exit.x-16,exit.y-16,32,32);ctx.fillStyle='#c5ffe1';ctx.font='bold 12px system-ui';ctx.fillText('EXIT',exit.x-14,exit.y+4);
+for(const c of coresList)if(!c.got){ctx.beginPath();ctx.fillStyle='#78dff3';ctx.shadowColor='#78dff3';ctx.shadowBlur=18;ctx.arc(c.x,c.y,9+Math.sin(elapsed*4)*2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#d6faff';ctx.stroke();}
+ctx.save();ctx.translate(enemy.x,enemy.y);ctx.fillStyle='#08090d';ctx.shadowColor=enemy.alert?'#d34d4d':'#000';ctx.shadowBlur=enemy.alert?22:9;ctx.beginPath();ctx.ellipse(0,0,17,21,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#c34b4b';ctx.fillRect(-8,-5,4,3);ctx.fillRect(5,-5,4,3);ctx.restore();
+ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);ctx.fillStyle='#a9c2b2';ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#547f6b';ctx.fillRect(0,-5,17,10);ctx.fillStyle='#d8f3df';ctx.fillRect(8,-3,5,6);ctx.restore();
+const gradient=ctx.createRadialGradient(player.x,player.y,45,player.x,player.y,260);gradient.addColorStop(0,'rgba(0,0,0,0)');gradient.addColorStop(.55,'rgba(0,0,0,.30)');gradient.addColorStop(1,'rgba(0,0,0,.94)');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
+const g=ctx.createRadialGradient(player.x,player.y,5,player.x,player.y,125);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+if(flash>0){ctx.fillStyle='rgba(130,220,255,'+(flash*.5)+')';ctx.fillRect(0,0,W,H);}
+}
+function loop(now){if(!running)return;const dt=Math.min((now-last)/1000,.04);last=now;update(dt);draw();if(running)requestAnimationFrame(loop);}
+draw();
+})();
+</script>
+</body>
+</html>
