@@ -22,8 +22,9 @@ h1{font-size:clamp(25px,5vw,42px);line-height:1.05;margin:4px 0 7px}.intro{color
 .pad button,.actions button{background:#1a2a3d;color:#edf6ff;border:1px solid #40556c;border-radius:10px;font-size:18px;font-weight:800;touch-action:none;user-select:none}
 .pad button:active,.actions button:active{background:#36536b}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.actions{display:flex;gap:8px}.actions button{min-width:74px;padding:10px 12px;font-size:12px}.actions .sprint{border-color:#a27d43;color:#f5d49b}
 .help{padding:12px 14px;color:#9eafc2;font-size:12px}.help b{color:#d9e8f5}
-@media(min-width:760px){.controls{justify-content:center}.pad{display:none}.actions{display:none}.help:after{content:"  •  Keyboard: WASD / arrows to move, Shift to sprint."}}
-@media(max-width:500px){body{padding:8px}.hud{font-size:11px}.controls{padding:8px}.pad{grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px 38px}.actions button{min-width:62px;padding:8px 6px}.dialog{padding:17px}.dialog h2{font-size:22px}}
+@media(pointer:fine) and (min-width:760px){.controls{justify-content:center}.pad,.actions{display:none}.help:after{content:"  •  Keyboard: WASD / arrows to move, Shift to sprint."}}
+@media(pointer:coarse){.controls{justify-content:space-between;align-items:center;padding:14px;gap:12px}.pad{grid-template-columns:64px 64px 64px;grid-template-rows:58px 58px 58px;gap:6px}.pad button{font-size:24px;border-radius:15px;border:2px solid #59738c;background:#20354b;box-shadow:0 3px 0 #0a111b}.actions{flex-direction:column;gap:10px}.actions button{min-width:104px;min-height:56px;font-size:14px;border-radius:13px}.actions .sprint{background:#3c3020;border:2px solid #b68a4c;color:#ffe0a8}.pad button:active,.actions button:active{transform:scale(.96);background:#45647e}}
+@media(max-width:500px){body{padding:8px}.hud{font-size:11px}.controls{padding:10px}.pad{grid-template-columns:54px 54px 54px;grid-template-rows:50px 50px 50px;gap:5px}.actions button{min-width:88px;min-height:50px;padding:8px 6px}.dialog{padding:17px}.dialog h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -68,8 +69,9 @@ function start(){reset();running=true;overlay.style.display='none';last=performa
 startBtn.addEventListener('click',start);
 window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='Shift')touch.sprint=true;});
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key==='Shift')touch.sprint=false;});
-document.querySelectorAll('[data-dir]').forEach(btn=>{const d=btn.dataset.dir;const on=e=>{e.preventDefault();touch[d]=true;};const off=e=>{e.preventDefault();touch[d]=false;};btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointerleave',off);btn.addEventListener('pointercancel',off);});
-const sprintBtn=document.getElementById('sprint');sprintBtn.addEventListener('pointerdown',e=>{e.preventDefault();touch.sprint=true;});['pointerup','pointerleave','pointercancel'].forEach(n=>sprintBtn.addEventListener(n,e=>{e.preventDefault();touch.sprint=false;}));
+function bindHoldButton(btn,key){const release=()=>{touch[key]=false;};btn.addEventListener('pointerdown',e=>{e.preventDefault();touch[key]=true;try{btn.setPointerCapture(e.pointerId);}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,e=>{e.preventDefault();release();}));}
+document.querySelectorAll('[data-dir]').forEach(btn=>bindHoldButton(btn,btn.dataset.dir));
+const sprintBtn=document.getElementById('sprint');bindHoldButton(sprintBtn,'sprint');
 document.getElementById('interact').addEventListener('click',()=>{flash=.2;});
 function update(dt){
 let dx=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);
