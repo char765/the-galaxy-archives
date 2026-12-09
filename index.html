@@ -17,8 +17,14 @@ main{max-width:1100px;margin:auto;padding:22px 22px 80px}
 .quick-nav span{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--cyan);padding:0 5px}
 .quick-nav a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:7px 11px;border-radius:8px;font-size:13px;font-weight:700}
 .quick-nav a:hover{border-color:var(--cyan);color:var(--cyan)}
-.hero{min-height:390px;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,6vw,65px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(110deg,#0b1425f2,#101f35d9),radial-gradient(circle at 80% 40%,#24516a,transparent 45%);position:relative;overflow:hidden}
-.hero:after{content:"✦   ·       ✧      ·   ✦";position:absolute;right:4%;top:15%;font-size:clamp(32px,7vw,75px);color:#72d9ef25;letter-spacing:14px;max-width:40%;line-height:2}
+.hero{min-height:570px;border:1px solid #45566d;border-radius:22px;padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 38%,#1b3855 0,#101e32 43%,#080d19 78%);position:relative;overflow:hidden;box-shadow:inset 0 0 70px #0009}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,#ffffff05 91px 92px);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
+.ugf-crest{width:min(240px,58vw);height:auto;filter:drop-shadow(0 12px 22px #000b);position:relative;z-index:1;margin-bottom:12px}
+.ugf-title{font-size:clamp(30px,6vw,58px);line-height:1.05;letter-spacing:.055em;font-weight:950;margin:8px 0;color:#f1f4f8;text-shadow:0 3px 18px #000}
+.ugf-motto{font-size:clamp(15px,2.4vw,22px);letter-spacing:.18em;font-weight:850;color:#d7b875;margin:10px 0 20px;text-transform:uppercase}
+.ugf-subtitle{max-width:660px;color:#b5c2d1;font-size:16px;margin:0 auto}
+.ugf-rule{width:min(520px,80%);height:1px;background:linear-gradient(90deg,transparent,#a88d5d,transparent);margin:14px auto 20px}
 .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}
 h1{font-size:clamp(38px,7vw,72px);line-height:1.02;max-width:700px;margin:15px 0}.hero p{max-width:590px;color:var(--muted);font-size:18px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:750;border:1px solid var(--line);color:var(--text);background:var(--panel2)}.btn.primary{background:var(--cyan);color:#06121b;border-color:var(--cyan)}
@@ -33,7 +39,7 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">THE <span>GALAXY</span> ARCHIVES</div>
+<header><div class="nav"><div class="brand">UNITED <span>GALAXY FEDERATION</span> // ARCHIVES</div>
 <nav><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#lore">Lore</a><a href="#galaxy-atlas">Galaxy Atlas</a><a href="species/">Species</a><a href="marine-divisions/">Marine Divisions</a><a href="ugf-forces/">UGF Forces</a><a href="marine-special-forces/">Elite Squads</a><a href="battles/">Battles</a><a href="#avaskan-campaign">Avaskan Campaign</a><a href="#games">Games</a><a href="#hellfire-series">Hellfire</a><a href="#vehicles">Vehicles</a><a href="#weapons">Weapons</a><a href="#armor">Armor</a><a href="#marines-oath">Marines Oath</a><a href="#timeline">Timeline</a></nav></div></header>
 <main>
 <div class="quick-nav" aria-label="Quick access">
@@ -54,10 +60,28 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
   <a href="#timeline">Timeline</a>
 </div>
 <section id="home" style="margin-top:0">
-<div class="hero"><div class="eyebrow">Stories • Worlds • Classified files</div>
-<h1>Every universe has a story.</h1>
-<p>Welcome to the archive. Explore the worlds, characters, secrets, battles, and mysteries behind the stories being created here.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore the projects</a><a class="btn" href="#lore">Open the lore files</a></div></div>
+<div class="hero">
+<svg class="ugf-crest" viewBox="0 0 520 390" role="img" aria-label="United Galaxy Federation angular eagle insignia with star and orbital ring">
+<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f3f5"/><stop offset=".48" stop-color="#9eabb9"/><stop offset="1" stop-color="#4f5c6b"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d69a"/><stop offset="1" stop-color="#94713b"/></linearGradient></defs>
+<circle cx="260" cy="185" r="151" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9"/>
+<ellipse cx="260" cy="185" rx="205" ry="76" fill="none" stroke="url(#gold)" stroke-width="5" transform="rotate(-22 260 185)"/>
+<path d="M260 8 L272 42 L308 44 L280 65 L290 100 L260 79 L230 100 L240 65 L212 44 L248 42 Z" fill="url(#gold)" stroke="#f5e3b7" stroke-width="2"/>
+<path d="M251 113 L184 72 L26 91 L116 126 L9 139 L142 166 L75 185 L212 190 L260 157 L308 190 L445 185 L378 166 L511 139 L404 126 L494 91 L336 72 L269 113 Z" fill="url(#metal)" stroke="#d9e0e7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M250 124 L197 100 L76 108 L174 138 L101 145 L206 166 L252 151 Z M270 124 L323 100 L444 108 L346 138 L419 145 L314 166 L268 151 Z" fill="#25364a" stroke="#8e9baa" stroke-width="2"/>
+<path d="M260 104 L224 149 L260 137 L296 149 Z" fill="#dce3e9" stroke="#6d7886" stroke-width="2"/>
+<path d="M260 137 L197 185 L220 260 L260 295 L300 260 L323 185 Z" fill="#10223a" stroke="url(#gold)" stroke-width="7"/>
+<path d="M260 150 L270 190 L310 200 L270 210 L260 250 L250 210 L210 200 L250 190 Z" fill="url(#gold)" stroke="#f8e8c2" stroke-width="2"/>
+<path d="M182 191 L217 208 L231 254 L208 233 Z M338 191 L303 208 L289 254 L312 233 Z" fill="#8997a7" stroke="#d9e0e7" stroke-width="2"/>
+<path d="M260 297 L230 324 L260 314 L290 324 Z" fill="url(#metal)"/>
+<circle cx="110" cy="237" r="5" fill="#e4c27f"/><circle cx="410" cy="237" r="5" fill="#e4c27f"/>
+</svg>
+<div class="eyebrow">Official Federation Portal</div>
+<h1 class="ugf-title">UNITED GALAXY FEDERATION</h1>
+<div class="ugf-rule"></div>
+<div class="ugf-motto">For Every World. For Every Life.</div>
+<p class="ugf-subtitle">One Federation. Countless worlds. A shared commitment to protect the people of the galaxy.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore the archives</a><a class="btn" href="ugf-forces/">Federation Armed Forces</a></div>
+</div>
 </section>
 <section id="projects"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Story projects</h2><p class="sub">The worlds currently in development. Everything here is a draft for review.</p></div></div>
 <div class="grid">
