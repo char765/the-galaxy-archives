@@ -36,6 +36,15 @@ section{margin-top:58px;scroll-margin-top:90px}.section-head{display:flex;align-
 .game-panel{background:linear-gradient(120deg,#14263c,#101827);border:1px solid #31506a;border-radius:18px;padding:25px}.game-panel .btn{margin-top:10px}
 footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);text-align:center;font-size:13px}
 @media(max-width:700px){.nav{align-items:flex-start;flex-direction:column;gap:8px}nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}nav a{flex:0 0 auto}.quick-nav{top:128px;gap:6px}.quick-nav a{font-size:12px;padding:7px 9px}.grid,.lore-grid{grid-template-columns:1fr}.hero{min-height:350px}.hero:after{right:-10%;top:4%}}
+
+/* Document 524 Easter egg */
+.doc524{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:7px 11px;border:1px solid #34445a;border-radius:7px;background:#0a1220;color:#8797ad;text-decoration:none;font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.12em;opacity:.72;transition:opacity .2s,border-color .2s}
+.doc524:hover{opacity:1;border-color:#b99a5c;color:#e4c27f}.doc524 .file-no{color:#d7b875;font-size:15px}
+#classified-gate{display:none;position:fixed;inset:0;z-index:100;background:#03070ddd;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
+#classified-gate.open{display:flex}.gate-panel{width:min(480px,100%);background:#0c1524;border:1px solid #526078;border-radius:15px;padding:26px;box-shadow:0 25px 90px #000c;text-align:left}.gate-panel h2{font-size:22px;letter-spacing:.12em}.gate-label{color:#d7b875;font:800 11px ui-monospace,monospace;letter-spacing:.16em}.gate-input{width:100%;margin:14px 0;padding:13px 15px;background:#050b14;border:1px solid #45566d;border-radius:8px;color:#f2f6fc;font:700 22px ui-monospace,monospace;letter-spacing:.3em}.gate-actions{display:flex;gap:9px;flex-wrap:wrap}.gate-status{min-height:22px;color:#e77c83;font-size:13px}.classified-entry{display:none}.classified-entry.unlocked{display:block}
+#classified-archive{display:none;border:1px solid #78464d;background:linear-gradient(145deg,#1b1822,#0d1421);border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:28px}
+#classified-archive.unlocked{display:block}#classified-archive h2{color:#f0c2c5}.redacted{background:#d4d8df;color:#d4d8df;border-radius:2px;padding:0 5px}
+@media(max-width:700px){.doc524{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -81,6 +90,7 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 <div class="ugf-motto">For Every World. For Every Life.</div>
 <p class="ugf-subtitle">One Federation. Countless worlds. A shared commitment to protect the people of the galaxy.</p>
 <div class="actions"><a class="btn primary" href="#projects">Explore the archives</a><a class="btn" href="ugf-forces/">Federation Armed Forces</a></div>
+<a class="doc524" id="document-524" href="#document-524" role="button" aria-label="Open Document 524"><span>ARCHIVE INDEX</span><span class="file-no">DOCUMENT 524</span><span>▸</span></a>
 </div>
 </section>
 <section id="projects"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>Story projects</h2><p class="sub">The worlds currently in development. Everything here is a draft for review.</p></div></div>
@@ -364,8 +374,33 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 </section>
 <section id="timeline"><div class="eyebrow">Chronology</div><h2>Story timeline</h2><div class="card"><h3>Project Galaxy Hopper</h3><p><strong>1.</strong> The mission is launched with five astronauts.</p><p><strong>2.</strong> The mission goes wrong on or near Avaskan.</p><p><strong>3.</strong> One astronaut becomes the lone known survivor.</p><p><strong>4.</strong> The official story is presented by the United Galaxy Federation.</p><p><strong>5.</strong> Later discoveries reveal the terrifying truth behind the mission.</p><p class="sub">The exact dates and order of some discoveries are still to be decided.</p></div></section>
 </main>
+<section id="classified-archive" aria-hidden="true">
+<div class="eyebrow">United Galaxy Federation · Restricted archive</div>
+<h2>CLASSIFIED INTELLIGENCE FILES</h2>
+<p class="sub">Access granted. This terminal contains restricted historical records, military reports, threat assessments, and recovered intelligence. Some material remains heavily redacted.</p>
+<div class="notice"><strong>SECURITY NOTICE:</strong> These are fictional archive records for the Galaxy Archives universe. Unknown Avaskan entities and the deeper truth about the Xal’Thari remain sealed.</div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><span class="tag gold">Operation file · 524-A</span><h3>Operation NIGHTGLASS</h3><p>A sealed after-action report concerning a UGF operation whose public summary was shortened. Location and participating unit: <span class="redacted">REDACTED</span>.</p><p><strong>Finding:</strong> The mission achieved its immediate objective. Several questions remain unresolved.</p></article>
+<article class="card"><span class="tag gold">Battle record · 524-B</span><h3>The Thirty-Marine Incident</h3><p>A small Marine force held its position against a vastly larger hostile swarm. The official commendation praises discipline and teamwork. An attached note simply reads: “They got annoyed.”</p></article>
+<article class="card"><span class="tag">Threat assessment · 524-C</span><h3>Xal’Thari Intelligence Summary</h3><p>Available intelligence remains incomplete. Confirmed composition, leadership, and strategic intentions are <span class="redacted">NOT ESTABLISHED</span>. Analysts are warned against treating speculation as fact.</p></article>
+<article class="card"><span class="tag">Anomalous report · 524-D</span><h3>Avaskan: Unresolved Material</h3><p>Recovered records from the Avaskan incident remain under restriction. The nature of the unknown presence is not identified in this file. Further details are withheld.</p></article>
+<article class="card"><span class="tag">Personnel dossier · 524-E</span><h3>Unlisted Operative</h3><p>Identity: <span class="redacted">REDACTED</span>. Assignment: <span class="redacted">REDACTED</span>. Status: archived. This record has been sealed by order of the issuing office.</p></article>
+<article class="card"><span class="tag gold">Recovered transmission · 524-F</span><h3>Last Recorded Message</h3><p>“If this file reaches the Archives, then someone finally found the door. Don't assume this is everything. There are deeper folders.”</p><p class="sub">Transmission ends. Source unknown.</p></article>
+</div><p class="sub" style="margin-top:18px">END OF CURRENT ACCESSIBLE FILES · ADDITIONAL RECORDS SEALED</p>
+</section>
+<div id="classified-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-panel"><div class="gate-label">UGF SECURITY NETWORK // TERMINAL 524</div><h2 id="gate-title">RESTRICTED ACCESS</h2><p class="sub">Enter the authorization code to retrieve this document.</p><form id="gate-form"><label class="gate-label" for="gate-code">ACCESS CODE</label><input class="gate-input" id="gate-code" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="•••" aria-label="Access code"><div class="gate-actions"><button class="btn primary" type="submit">VERIFY CODE</button><button class="btn" type="button" id="gate-close">CANCEL</button></div><p class="gate-status" id="gate-status" aria-live="polite"></p></form></div></div>
 <footer>THE GALAXY ARCHIVES · Stories, worlds, and games in development.</footer>
 <script>
+const doc524=document.getElementById('document-524');
+const gate=document.getElementById('classified-gate');
+const gateCode=document.getElementById('gate-code');
+const gateStatus=document.getElementById('gate-status');
+const archive=document.getElementById('classified-archive');
+doc524.addEventListener('click',e=>{e.preventDefault();gate.classList.add('open');gateCode.value='';gateStatus.textContent='';gateCode.focus();});
+document.getElementById('gate-close').addEventListener('click',()=>gate.classList.remove('open'));
+gate.addEventListener('click',e=>{if(e.target===gate)gate.classList.remove('open')});
+document.getElementById('gate-form').addEventListener('submit',e=>{e.preventDefault();if(gateCode.value.trim()==='524'){gate.classList.remove('open');archive.classList.add('unlocked');archive.setAttribute('aria-hidden','false');archive.scrollIntoView({behavior:'smooth',block:'start'});}else{gateStatus.textContent='ACCESS DENIED — INVALID CODE';gateCode.select();}});
 const search=document.getElementById('search');
 search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();document.querySelectorAll('#loreGrid .lore').forEach(card=>{card.hidden=!!q&&!((card.innerText+' '+card.dataset.terms).toLowerCase().includes(q));});});
 const links=[...document.querySelectorAll('nav a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));window.addEventListener('scroll',()=>{let current=sections[0];sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<150)current=s});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));});
