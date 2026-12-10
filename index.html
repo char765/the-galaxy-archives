@@ -45,6 +45,12 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 #classified-archive{display:none;border:1px solid #78464d;background:linear-gradient(145deg,#1b1822,#0d1421);border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:28px}
 #classified-archive.unlocked{display:block}#classified-archive h2{color:#f0c2c5}.redacted{background:#d4d8df;color:#d4d8df;border-radius:2px;padding:0 5px}
 @media(max-width:700px){.doc524{margin-top:14px}}
+
+/* Nested classified clearance */
+.level2-lock{margin-top:22px;padding:20px;border:1px solid #765b3e;border-radius:13px;background:linear-gradient(135deg,#191b22,#111827)}
+.level2-lock .btn{margin-top:8px}.level2-gate{display:none;margin-top:15px;padding:16px;border:1px dashed #765b3e;border-radius:10px;background:#090f19}.level2-gate.open{display:block}
+#level2-archive{display:none;margin-top:22px;padding:22px;border:1px solid #9b7a4b;border-radius:14px;background:linear-gradient(145deg,#1b1a20,#0b1420)}#level2-archive.unlocked{display:block}
+#level2-archive h3{color:#e4c27f}.level2-status{min-height:20px;color:#e77c83;font-size:13px}
 </style>
 </head>
 <body>
@@ -386,6 +392,25 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 <article class="card"><span class="tag">Anomalous report · 524-D</span><h3>Avaskan: Unresolved Material</h3><p>Recovered records from the Avaskan incident remain under restriction. The nature of the unknown presence is not identified in this file. Further details are withheld.</p></article>
 <article class="card"><span class="tag">Personnel dossier · 524-E</span><h3>Unlisted Operative</h3><p>Identity: <span class="redacted">REDACTED</span>. Assignment: <span class="redacted">REDACTED</span>. Status: archived. This record has been sealed by order of the issuing office.</p></article>
 <article class="card"><span class="tag gold">Recovered transmission · 524-F</span><h3>Last Recorded Message</h3><p>“If this file reaches the Archives, then someone finally found the door. Don't assume this is everything. There are deeper folders.”</p><p class="sub">Transmission ends. Source unknown.</p></article>
+<article class="card" style="grid-column:1/-1;border-color:#765b3e"><span class="tag gold">Sealed record · 001</span><h3>DOCUMENT 001</h3><p><span class="redacted">ALL CONTENT WITHHELD</span></p><p style="font-weight:900;letter-spacing:.08em;color:#e4c27f">THEY WERE HERE BEFORE US.</p><p class="sub">No author. No date. No originating department listed.</p></article>
+</div><div class="level2-lock">
+<div class="gate-label">SECONDARY SECURITY LAYER // LEVEL 2</div>
+<h3 style="margin-top:8px">DEEP ARCHIVE DIRECTORY</h3>
+<p class="sub">Additional records exist beyond this terminal. Level 2 clearance is required.</p>
+<button class="btn" type="button" id="level2-open">REQUEST LEVEL 2 ACCESS</button>
+<div class="level2-gate" id="level2-gate">
+<form id="level2-form"><label class="gate-label" for="level2-code">SECONDARY ACCESS CODE</label><input class="gate-input" id="level2-code" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="•••"><div class="gate-actions"><button class="btn primary" type="submit">VERIFY CLEARANCE</button></div><p class="level2-status" id="level2-status" aria-live="polite"></p></form>
+</div>
+<div id="level2-archive">
+<div class="gate-label">LEVEL 2 // DEEP ARCHIVE OPEN</div><h3>UNINDEXED RECORDS</h3>
+<p class="sub">These records were not included in the standard archive index.</p>
+<div class="grid" style="margin-top:16px">
+<article class="card"><span class="tag gold">Recovered signal · L2-01</span><h3>Signal Without Origin</h3><p>A short transmission was detected in a region where no registered UGF station was operating. The source could not be identified. The complete recording remains sealed.</p></article>
+<article class="card"><span class="tag">Historical anomaly · L2-02</span><h3>Before the First Contact</h3><p>An old survey record contains a reference that does not match any entry in the public historical database. The original page has been removed from circulation.</p></article>
+<article class="card"><span class="tag">Uncatalogued material · L2-03</span><h3>The Missing Coordinates</h3><p>A set of star coordinates appears in several unrelated reports. Their destination has not been confirmed. All matching records are restricted pending review.</p></article>
+</div>
+<p class="sub" style="margin-top:16px">END OF LEVEL 2 INDEX · FURTHER CLEARANCE REQUIRED</p>
+</div>
 </div><p class="sub" style="margin-top:18px">END OF CURRENT ACCESSIBLE FILES · ADDITIONAL RECORDS SEALED</p>
 </section>
 <div id="classified-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -401,6 +426,12 @@ doc524.addEventListener('click',e=>{e.preventDefault();gate.classList.add('open'
 document.getElementById('gate-close').addEventListener('click',()=>gate.classList.remove('open'));
 gate.addEventListener('click',e=>{if(e.target===gate)gate.classList.remove('open')});
 document.getElementById('gate-form').addEventListener('submit',e=>{e.preventDefault();if(gateCode.value.trim()==='524'){gate.classList.remove('open');archive.classList.add('unlocked');archive.setAttribute('aria-hidden','false');archive.scrollIntoView({behavior:'smooth',block:'start'});}else{gateStatus.textContent='ACCESS DENIED — INVALID CODE';gateCode.select();}});
+const level2Gate=document.getElementById('level2-gate');
+const level2Code=document.getElementById('level2-code');
+const level2Status=document.getElementById('level2-status');
+const level2Archive=document.getElementById('level2-archive');
+document.getElementById('level2-open').addEventListener('click',()=>{level2Gate.classList.toggle('open');if(level2Gate.classList.contains('open'))level2Code.focus();});
+document.getElementById('level2-form').addEventListener('submit',e=>{e.preventDefault();if(level2Code.value.trim()==='001'){level2Archive.classList.add('unlocked');level2Archive.scrollIntoView({behavior:'smooth',block:'start'});}else{level2Status.textContent='CLEARANCE DENIED — INVALID SECONDARY CODE';level2Code.select();}});
 const search=document.getElementById('search');
 search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();document.querySelectorAll('#loreGrid .lore').forEach(card=>{card.hidden=!!q&&!((card.innerText+' '+card.dataset.terms).toLowerCase().includes(q));});});
 const links=[...document.querySelectorAll('nav a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));window.addEventListener('scroll',()=>{let current=sections[0];sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<150)current=s});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));});
