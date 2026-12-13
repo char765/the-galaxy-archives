@@ -51,7 +51,16 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
 .level2-lock .btn{margin-top:8px}.level2-gate{display:none;margin-top:15px;padding:16px;border:1px dashed #765b3e;border-radius:10px;background:#090f19}.level2-gate.open{display:block}
 #level2-archive{display:none;margin-top:22px;padding:22px;border:1px solid #9b7a4b;border-radius:14px;background:linear-gradient(145deg,#1b1a20,#0b1420)}#level2-archive.unlocked{display:block}
 #level2-archive h3{color:#e4c27f}.level2-status{min-height:20px;color:#e77c83;font-size:13px}
-.archive-status{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:850;letter-spacing:.08em}.status-secure{color:#9ce0b0;border-color:#38634a;background:#10251b}.status-alert{color:#f2c879;border-color:#765b3e;background:#292014}.status-restricted{color:#e9a0a5;border-color:#78464d;background:#28171d}.status-unknown{color:#9bc9ee;border-color:#3c5b79;background:#142235}.situation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.situation-card{background:#0b1423;border:1px solid var(--line);border-radius:12px;padding:16px}.situation-card h3{font-size:16px;margin:8px 0 4px}.situation-card p{color:var(--muted);font-size:14px;margin:0}.record-meta{font:800 10px ui-monospace,monospace;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}@media(max-width:700px){.situation-grid{grid-template-columns:1fr}}</style>
+.archive-status{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:850;letter-spacing:.08em}.status-secure{color:#9ce0b0;border-color:#38634a;background:#10251b}.status-alert{color:#f2c879;border-color:#765b3e;background:#292014}.status-restricted{color:#e9a0a5;border-color:#78464d;background:#28171d}.status-unknown{color:#9bc9ee;border-color:#3c5b79;background:#142235}.situation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.situation-card{background:#0b1423;border:1px solid var(--line);border-radius:12px;padding:16px}.situation-card h3{font-size:16px;margin:8px 0 4px}.situation-card p{color:var(--muted);font-size:14px;margin:0}.record-meta{font:800 10px ui-monospace,monospace;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}@media(max-width:700px){.situation-grid{grid-template-columns:1fr}}
+/* Global archive search */
+.global-search-panel{margin:22px 0 30px;padding:20px;background:linear-gradient(135deg,#111f32,#0b1422);border:1px solid #38506d;border-radius:15px}
+.global-search-panel h2{font-size:20px;margin:0 0 5px}.global-search-panel p{color:var(--muted);font-size:13px;margin:0 0 12px}
+#global-search{width:100%;padding:14px 15px;background:#050d18;border:1px solid #405671;border-radius:9px;color:var(--text);font:inherit}
+#global-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.global-result{display:block;padding:12px 14px;background:#0a1422;border:1px solid var(--line);border-radius:9px;color:var(--text);text-decoration:none}
+.global-result:hover{border-color:var(--cyan)}.global-result strong{display:block}.global-result small{color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}.global-empty{color:var(--muted);font-size:13px;padding:8px}
+@media(max-width:700px){#global-results{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">UNITED <span>GALAXY FEDERATION</span> // ARCHIVES</div>
@@ -75,6 +84,14 @@ footer{border-top:1px solid var(--line);padding:28px 22px;color:var(--muted);tex
   <a href="#timeline">Timeline</a>
   <a href="#incident-reports">Incidents</a><a href="#fleet-database">Fleet</a><a href="#classified-battles">Classified Battles</a><a href="#personnel-files">Personnel</a><a href="#blacksite">BLACKSITE</a><a href="#situation-board">Situation Board</a>
 <a href="#high-command">High Command</a><a href="#special-operations">Special Operations</a><a href="#war-records">War Records</a><a href="#naval-command">Naval Command</a><a href="#threat-database">Threat Database</a></div>
+
+<section class="global-search-panel" id="global-archive-search" aria-label="Global archive search">
+  <h2>GLOBAL ARCHIVE SEARCH</h2>
+  <p>Search known planets, lore files, personnel, and archive records across the Federation database.</p>
+  <input id="global-search" type="search" placeholder="Search all archives… e.g. Earth, Avaskan, Veyra" aria-label="Search all archives">
+  <div id="global-results" aria-live="polite"><div class="global-empty">Enter a search term to query the archive index.</div></div>
+</section>
+
 <section id="home" style="margin-top:0">
 <div class="hero">
 <svg class="ugf-crest" viewBox="0 0 520 390" role="img" aria-label="United Galaxy Federation angular eagle insignia with star and orbital ring">
@@ -549,5 +566,36 @@ document.getElementById('level2-form').addEventListener('submit',e=>{e.preventDe
 const search=document.getElementById('search');
 search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();document.querySelectorAll('#loreGrid .lore').forEach(card=>{card.hidden=!!q&&!((card.innerText+' '+card.dataset.terms).toLowerCase().includes(q));});});
 const links=[...document.querySelectorAll('nav a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));window.addEventListener('scroll',()=>{let current=sections[0];sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<150)current=s});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));});
+
+/* Global archive search: homepage lore plus linked archive pages */
+(async()=>{
+ const input=document.getElementById('global-search'),out=document.getElementById('global-results');
+ if(!input||!out)return;
+ const records=[];
+ document.querySelectorAll('#loreGrid .lore').forEach(el=>records.push({title:el.querySelector('h3')?.textContent||'Lore record',type:el.querySelector('small')?.textContent||'Lore file',text:el.innerText,url:'#'+(el.id||'lore')}));
+ const pages=['galaxy-atlas/','species/','battles/','marine-divisions/','ugf-forces/','marine-special-forces/'];
+ await Promise.all(pages.map(async page=>{
+  try{
+   const response=await fetch(page);if(!response.ok)return;
+   const source=await response.text(),doc=new DOMParser().parseFromString(source,'text/html');
+   if(page==='galaxy-atlas/'){
+    doc.querySelectorAll('.world-card').forEach(el=>records.push({title:el.querySelector('h2')?.textContent||'Planet',type:'Planetary profile',text:el.innerText,url:page+'#'+el.id}));
+   }else{
+    doc.querySelectorAll('article,.card,.lore,.record,.species-card,.unit-card').forEach(el=>{
+     const heading=el.querySelector('h2,h3,h4');if(!heading)return;
+     records.push({title:heading.textContent.trim(),type:page.replaceAll('/','').replaceAll('-',' '),text:el.innerText,url:page+(el.id?'#'+el.id:'')});
+    });
+   }
+  }catch(e){}
+ }));
+ const render=()=>{
+  const q=input.value.trim().toLowerCase();if(!q){out.innerHTML='<div class="global-empty">Enter a search term to query the archive index.</div>';return;}
+  const matches=records.filter(r=>(r.title+' '+r.type+' '+r.text).toLowerCase().includes(q)).slice(0,30);
+  out.innerHTML='';
+  if(!matches.length){out.innerHTML='<div class="global-empty">NO MATCHING RECORDS — try another search term.</div>';return;}
+  matches.forEach(r=>{const a=document.createElement('a');a.className='global-result';a.href=r.url;const strong=document.createElement('strong');strong.textContent=r.title;const small=document.createElement('small');small.textContent=r.type;a.append(strong,small);out.append(a);});
+ };
+ input.addEventListener('input',render);
+})();
 </script>
 </body></html>
